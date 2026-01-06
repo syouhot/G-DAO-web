@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom utility classes for precise sizing */
+.w-13 { width: 3.25rem; }
+.h-13 { height: 3.25rem; }
+.w-15 { width: 3.75rem; }
+.h-15 { height: 3.75rem; }
+.w-17 { width: 4.25rem; }
+.h-17 { height: 4.25rem; }
+.w-19 { width: 4.75rem; }
+.h-19 { height: 4.75rem; }
+
+/* Smooth transitions for interactive elements */
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Focus styles for accessibility */
+*:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Custom scrollbar for mobile */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 2px;
+}
+
+@layer base {
+  html {
+    /* 禁止缩放 */
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* 禁止选择文本 */
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    /* 禁止触摸高亮 */
+    -webkit-tap-highlight-color: transparent;
+    /* 禁止长按菜单 */
+    -webkit-touch-callout: none;
+  }
+  
+  body {
+    font-family: 'Inter', 'MiSans', 'PingFang SC', system-ui, sans-serif;
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    /* 禁止缩放 */
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* 禁止触摸高亮 */
+    -webkit-tap-highlight-color: transparent;
+    /* 禁止长按菜单 */
+    -webkit-touch-callout: none;
+    /* 禁止滚动回弹 */
+    -webkit-overflow-scrolling: touch;
+    overflow-scrolling: touch;
+    /* 禁止缩放 */
+    touch-action: manipulation;
+    -ms-touch-action: manipulation;
+  }
+  
+  /* 允许输入框选择文本 */
+  input, textarea, select {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+  }
+  
+  /* 允许按钮选择文本 */
+  button {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+}
+
+@layer components {
+  .gradient-bg {
+    background: linear-gradient(135deg, #30638D 0%, #77ABD6 54.8%, #30638D 100%);
+  }
+  
+  .card-shadow {
+    box-shadow: 0px 4px 0px rgba(17, 77, 126, 1);
+  }
+  
+  .button-shadow {
+    box-shadow: 0px 2px 0px rgba(4, 43, 75, 1);
+  }
+  
+  .accent-shadow {
+    box-shadow: 0px 2px 0px rgba(255, 167, 25, 1);
+  }
+  
+  .faq-shadow {
+    box-shadow: 4px 4px 0px rgba(255, 212, 86, 1);
+  }
+  
+  /* 隐藏滚动条 */
+  .scrollbar-hide {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;  /* Chrome, Safari and Opera */
+  }
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  max-width: 100%; /* 平板以下（< 768px）：100% 宽度 */
+  margin: 0 auto;
+}
+
+/* 平板及以上（>= 768px）：365px 宽度 */
+@media (min-width: 768px) {
+  #root {
+    max-width: 365px;
+  }
+}
+
